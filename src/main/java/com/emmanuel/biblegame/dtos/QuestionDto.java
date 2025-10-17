@@ -9,4 +9,5 @@ public class QuestionDto {
     private String bibleVerseAnswer;
     private String bibleVersionL;
     private int answerLength;
+    private String hint;
 }

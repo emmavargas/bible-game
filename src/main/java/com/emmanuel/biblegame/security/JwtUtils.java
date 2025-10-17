@@ -35,6 +35,14 @@ public class JwtUtils {
                 .compact();
     }
 
+    public String generateTokenRecovery(String email){
+        return Jwts.builder()
+                .subject(email)
+                .issuedAt(new java.util.Date())
+                .expiration(new java.util.Date(System.currentTimeMillis() + (15 * 60 * 1000)))                .signWith(secretKey)
+                .compact();
+    }
+
 
     public Claims getClaims(String token){
         return Jwts.parser()

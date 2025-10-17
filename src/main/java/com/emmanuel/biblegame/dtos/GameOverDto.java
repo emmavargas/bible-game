@@ -12,4 +12,6 @@ public class GameOverDto {
     private int correctAnswerCount;
     private int incorrectAnswerCount;
     private int notAnsweredCount;
+    private String date;
+
 }

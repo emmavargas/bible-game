@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/bible-exercise")
 public class BibleExerciseController {
@@ -18,10 +20,14 @@ public class BibleExerciseController {
         this.bibleExerciseService = bibleExerciseService;
     }
 
-    @PostMapping
+    @PostMapping("/save")
     public ResponseEntity<?> saveBibleExercise(@RequestBody BibleExercise bibleExercise) {
-        System.out.println(bibleExercise);
-        BibleExercise exerciseData =bibleExerciseService.save(bibleExercise);
+        BibleExercise exerciseData = bibleExerciseService.save(bibleExercise);
+        return ResponseEntity.ok(exerciseData);
+    }
+    @PostMapping("/save-all")
+    public ResponseEntity<?> saveBibleExercises(@RequestBody List<BibleExercise> bibleExercises) {
+        List<BibleExercise> exerciseData = bibleExerciseService.saveAll(bibleExercises);
         return ResponseEntity.ok(exerciseData);
     }
 }

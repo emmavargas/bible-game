@@ -17,24 +17,6 @@ import java.util.stream.Collectors;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(UserAlreadyExistsException.class)
-    public ResponseEntity<?> handleUserAlreadyExistsException(UserAlreadyExistsException ex) {
-        ApiErrorDto apiErrorDto = new ApiErrorDto();
-        apiErrorDto.setStatus(409);
-        apiErrorDto.setError("Conflict");
-        apiErrorDto.setDetails(Map.of("username", ex.getMessage()));
-        return ResponseEntity.status(409).body(apiErrorDto);
-    }
-
-    @ExceptionHandler(EmailAlreadyExistsException.class)
-    public ResponseEntity<?> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex) {
-        ApiErrorDto apiErrorDto = new ApiErrorDto();
-        apiErrorDto.setStatus(409);
-        apiErrorDto.setError("Conflict");
-        apiErrorDto.setDetails(Map.of("email", ex.getMessage()));
-        return ResponseEntity.status(409).body(apiErrorDto);
-    }
-
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handleValidationExceptions(MethodArgumentNotValidException ex) {
         Map<String, String> errores = ex.getBindingResult()
@@ -55,6 +37,39 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(apiErrorDto);
     }
 
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    public ResponseEntity<?> handleUserAlreadyExistsException(UserAlreadyExistsException ex) {
+        ApiErrorDto apiErrorDto = new ApiErrorDto();
+        apiErrorDto.setTimestamp(LocalDateTime.now());
+        apiErrorDto.setStatus(409);
+        apiErrorDto.setError("Conflict");
+        apiErrorDto.setDetails(Map.of("username", ex.getMessage()));
+        return ResponseEntity.status(409).body(apiErrorDto);
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<?> handleEmailAlreadyExistsException(EmailAlreadyExistsException ex) {
+        ApiErrorDto apiErrorDto = new ApiErrorDto();
+        apiErrorDto.setTimestamp(LocalDateTime.now());
+        apiErrorDto.setStatus(409);
+        apiErrorDto.setError("Conflict");
+        apiErrorDto.setDetails(Map.of("email", ex.getMessage()));
+        return ResponseEntity.status(409).body(apiErrorDto);
+    }
+    @ExceptionHandler(EmailNotRegisteredException.class)
+    public ResponseEntity<?> handleEmailNotRegisteredException(EmailNotRegisteredException ex) {
+        ApiErrorDto apiErrorDto = new ApiErrorDto();
+        apiErrorDto.setTimestamp(LocalDateTime.now());
+        apiErrorDto.setStatus(409);
+        apiErrorDto.setError("Dont Exist");
+        apiErrorDto.setDetails(Map.of("email", ex.getMessage()));
+        return ResponseEntity.status(409).body(apiErrorDto);
+    }
+
+
+
+
     @ExceptionHandler(PasswordMismatchException.class)
     public ResponseEntity<?> handlePasswordMismatch(PasswordMismatchException ex) {
         ApiErrorDto apiErrorDto = new ApiErrorDto();
@@ -63,6 +78,7 @@ public class GlobalExceptionHandler {
         apiErrorDto.setDetails(Map.of("password", ex.getMessage()));
         return ResponseEntity.badRequest().body(apiErrorDto);
     }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> handleAllExceptions(Exception ex) {
         ApiErrorDto apiErrorDto = new ApiErrorDto();
@@ -73,5 +89,6 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(apiErrorDto);
     }
+
 
 }

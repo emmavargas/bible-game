@@ -14,6 +14,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -94,8 +95,9 @@ public class GameSessionService {
         questionDto.setIdBibleExercise(bibleExercise.getId());
         questionDto.setQuestion(bibleExercise.getQuestion());
         questionDto.setBibleVerseAnswer(bibleExercise.getBibleVerseAnswer());
-        questionDto.setBibleVersionL(bibleExercise.getBibleVersionL());
+        questionDto.setBibleVersionL(bibleExercise.getBibleVersion());
         questionDto.setAnswerLength(bibleExercise.getAnswer().length());
+        questionDto.setHint(bibleExercise.getHint());
         return questionDto;
     }
 
@@ -188,33 +190,13 @@ public class GameSessionService {
         response.setIncorrectAnswerCount(gameSession.getIncorrectAnswerCount());
         response.setNotAnsweredCount(gameSession.getNotAnsweredCount());
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String dateFormatter = gameSession.getStartedAt().format(formatter);
+        response.setDate(dateFormatter);
         return response;
     }
 
 
-    @Transactional(readOnly = true)
-    public GameResponseDto getSessionState(Long idSession) {
-        GameSession gameSession = gameSessionRepository.findById(idSession)
-                .orElseThrow(() -> new RuntimeException("Game session not found: " + idSession));
-
-        GameResponseDto response = new GameResponseDto();
-        response.setScore(gameSession.getScore());
-        response.setLives(gameSession.getRemainingLives());
-        response.setDifficulty(gameSession.getDifficulty());
-        response.setCurrentIndex(gameSession.getCurrentIndex());
-        response.setTotalQuestion(gameSession.getTotalQuestion());
-        response.setCorrect(false); // No hay respuesta en curso
-        response.setIdSession(gameSession.getId());
-        response.setFinished(gameSession.isFinished());
-
-
-        if (gameSession.isFinished()) {
-            throw new RuntimeException("Game exceptionFinished");
-        }
-        long idBibleExercise = gameSession.getOrderQuestion().get(gameSession.getCurrentIndex());
-        response.setQuestionDto(getBibleExercise(idBibleExercise));
-        return response;
-    }
 
 
 }

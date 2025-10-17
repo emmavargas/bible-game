@@ -21,7 +21,10 @@ public class BibleExercise {
 
     private String bibleVerseAnswer;
 
-    private String bibleVersionL;
+    private String bibleVersion;
+
+    private String hint;
+
 
     public BibleExercise() {
     }

@@ -34,14 +34,14 @@ public class GameSessionController {
             return ResponseEntity.ok(response);
     }
 
-    @PostMapping()
-    public ResponseEntity<?> getGameSession(@RequestBody IdSessionDto idSession) {
-        try {
-            GameResponseDto responseDto = gameSessionService.getSessionState(idSession.getIdSession());
-            return ResponseEntity.ok(responseDto);
-        }catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
-
-    }
+//    @PostMapping()
+//    public ResponseEntity<?> getGameSession(@RequestBody IdSessionDto idSession) {
+//        try {
+//            GameResponseDto responseDto = gameSessionService.getSessionState(idSession.getIdSession());
+//            return ResponseEntity.ok(responseDto);
+//        }catch (RuntimeException e) {
+//            return ResponseEntity.badRequest().body(e.getMessage());
+//        }
+//
+//    }
 }

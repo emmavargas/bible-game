@@ -1,5 +1,6 @@
 package com.emmanuel.biblegame.security;
 
+import jakarta.servlet.http.Cookie;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -44,7 +45,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200")); // 👈 agrega tu frontend
+        configuration.setAllowedOrigins(List.of("http://localhost:4200","https://desafio-biblico.emmanueldev.com.ar","https://bibleapp.emmanueldev.com.ar"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
@@ -58,16 +59,20 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // ⬅️ habilita CORS
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .formLogin(AbstractHttpConfigurer:: disable)
+                .logout(logout -> logout
+                        .logoutUrl("/api/logout") // URL para logout (POST)
+                        .deleteCookies("jwt")
+                        .logoutSuccessHandler((request, response, authentication) -> response.setStatus(200))
+                )
                 .authorizeHttpRequests(
-                        auth -> auth.requestMatchers("/api/login", "/api/register","/api/bible-exercise").permitAll()
+                        auth -> auth.requestMatchers("/api/check","/api/login", "/api/register","/api/bible-exercise/save-all", "/api/bible-exercise/save", "/api/forgot-password","/api/validation-recovery","/api/reset-password").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
-
 
 }

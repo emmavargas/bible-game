@@ -5,6 +5,8 @@ import com.emmanuel.biblegame.repositories.BibleExerciseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class BibleExerciseService {
 
@@ -19,5 +21,9 @@ public class BibleExerciseService {
     public BibleExercise save(BibleExercise bibleExercise) {
         repository.save(bibleExercise);
         return bibleExercise;
+    }
+
+    public List<BibleExercise> saveAll(List<BibleExercise> bibleExercises) {
+        return repository.saveAll(bibleExercises);
     }
 }

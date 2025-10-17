@@ -51,4 +51,5 @@ public class GameSession {
     @JoinColumn(name = "user_id")
     private User user;
 
+
 }
